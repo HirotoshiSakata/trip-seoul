@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ソウル 2泊3日 旅程表</title>
+  <style>
+    :root{
+      --navy:#0f3b78;
+      --teal:#0f8a8a;
+      --light:#f5f8fc;
+      --line:#cfd9e8;
+      --text:#17324d;
+      --muted:#5f748f;
+      --accent:#ff7a00;
+      --chip:#eef5ff;
+      --green:#eaf8f5;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      padding:24px;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+      color:var(--text);
+      background:#eef3f8;
+    }
+    .page{
+      max-width:1100px;
+      margin:0 auto;
+      background:#fff;
+      border:1px solid #dde6f1;
+      border-radius:20px;
+      box-shadow:0 12px 40px rgba(17,50,92,.08);
+      padding:28px;
+    }
+    .header{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:flex-start;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+    .title-wrap{display:flex;gap:14px;align-items:flex-start}
+    .plane-box{
+      width:54px;height:54px;border-radius:14px;background:var(--navy);color:#fff;
+      display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;
+      flex-shrink:0;
+    }
+    h1{margin:0;font-size:44px;line-height:1.1;color:var(--navy);letter-spacing:.02em}
+    .sub{margin-top:8px;font-size:20px;font-weight:700}
+    .policy{font-size:16px;line-height:1.7;background:var(--light);padding:14px 16px;border-radius:14px;border:1px solid var(--line)}
+    .legend{
+      display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px;
+    }
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--navy)
+    }
+    .day{margin-top:18px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    .day-header{
+      padding:14px 18px;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap
+    }
+    .day1 .day-header,.day3 .day-header{background:var(--navy)}
+    .day2 .day-header{background:var(--teal)}
+    .day-badge{
+      background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+      padding:6px 10px;border-radius:10px;font-size:15px
+    }
+    .flight-note{padding:12px 18px;background:#f8fbff;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid #e6edf5}
+    th{background:#f7fbff;color:var(--navy);font-size:14px;text-align:left}
+    tr:last-child td{border-bottom:none}
+    .time{white-space:nowrap;font-weight:800;width:145px}
+    .memo{color:var(--muted);font-size:14px;width:260px}
+    .hongdae-box{
+      margin-top:10px;padding:14px;border:1px dashed #94b8d1;border-radius:14px;background:#fbfeff
+    }
+    .hongdae-title{font-weight:800;color:var(--teal);margin-bottom:10px;font-size:18px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .candidate{
+      border:1px solid #b8d4d4;background:#f4fcfc;border-radius:12px;padding:12px;font-weight:700
+    }
+    .candidate small{display:block;color:var(--muted);font-weight:600;margin-top:4px}
+    .candidate.important{border:2px solid var(--teal);background:#eefaf8}
+    .route{
+      margin-top:14px;padding:16px;background:#fafcff;border:1px solid var(--line);border-radius:16px
+    }
+    .route-title{font-weight:800;color:var(--navy);margin-bottom:12px}
+    .route-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;line-height:1.8}
+    .place{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700
+    }
+    .move{
+      display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:800;color:var(--navy)
+    }
+    .walk{background:#f5fbf7}
+    .taxi{background:#fff8ee}
+    .train{background:#f4f7ff}
+    .small{font-size:13px;color:var(--muted)}
+    a.store{color:inherit;text-decoration:none;border-bottom:2px solid rgba(255,122,0,.35);font-weight:800}
+    a.store:hover{color:var(--accent);border-bottom-color:var(--accent)}
+    @media (max-width:800px){
+      h1{font-size:34px}
+      .sub{font-size:16px}
+      .grid{grid-template-columns:1fr}
+      .memo{width:auto}
+      .time{width:110px}
+      .page{padding:16px}
+      body{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <div>
+        <div class="title-wrap">
+          <div class="plane-box">✈</div>
+          <div>
+            <h1>ソウル 2泊3日 旅程表</h1>
+            <div class="sub">明洞泊｜2026/5/6(水)〜5/8(金)｜買い物・グルメ・チムジルバン</div>
+          </div>
+        </div>
+      </div>
+      <div class="policy">
+        <strong>方針</strong><br>
+        エリア移動を最小化 / 食事は詰め込みすぎない /<br>
+        休業・営業時間を考慮
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="chip">🚶 徒歩</span>
+      <span class="chip">🚕 タクシー</span>
+      <span class="chip">🚃 電車</span>
+      <span class="chip">※ 弘大は順番固定なしで当日判断</span><span class="chip">🔗 店舗名クリックで詳細</span>
+    </div>
+
+    <section class="day day1">
+      <div class="day-header"><span class="day-badge">DAY 1</span> 5/6(水) 到着日・明洞集中</div>
+      <div class="flight-note">14:20 仁川T2着 → 明洞へ移動 → ホテルチェックイン</div>
+      <table>
+        <thead>
+          <tr><th class="time">時間</th><th>内容</th><th class="memo">メモ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time">16:30〜17:00</td>
+            <td>明洞ホテル チェックイン</td>
+            <td class="memo">到着日は遠出しない</td>
+          </tr>
+          <tr>
+            <td class="time">17:00〜18:00</td>
+            <td>ロッテ百貨店本店：<a class="store" href="https://www.konest.com/contents/shop_mise_detail.html?id=37458" target="_blank" rel="noopener">Mardi Mercredi</a> / <a class="store" href="https://www.konest.com/contents/shop_mise_detail.html?id=38044" target="_blank" rel="noopener">MALBON GOLF</a></td>
+            <td class="memo">家族ミッション＆必須買い物を初日に回収</td>
+          </tr>
+          <tr>
+            <td class="time">18:10〜18:50</td>
+            <td><a class="store" href="https://www.konest.com/contents/shop_mise_detail.html?id=20606" target="_blank" rel="noopener">adidas ブランドフラッグシップ ソウル</a></td>
+            <td class="memo">明洞内で徒歩移動</td>
+          </tr>
+          <tr>
+            <td class="time">19:15〜20:45</td>
+            <td>夕食：<a class="store" href="https://www.instagram.com/myeongdong__joomak/" target="_blank" rel="noopener">明洞ジュマク</a> または <a class="store" href="https://www.konest.com/contents/gourmet_mise_detail.html?id=19830" target="_blank" rel="noopener">河南テジチッ</a></td>
+            <td class="memo">初日は明洞で完結</td>
+          </tr>
+          <tr>
+            <td class="time">21:00〜</td>
+            <td>自由時間：屋台 / オリーブヤング / コンビニ</td>
+            <td class="memo">買い忘れチェック</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="route">
+        <div class="route-title">移動イメージ</div>
+        <div class="route-flow">
+          <span class="place">🛬 仁川T2</span>
+          <span class="move train">🚃 AREX / 空港バス</span>
+          <span class="place">🏨 明洞ホテル</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">🛍 ロッテ百貨店</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">👟 adidas</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">🍽 夕食</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">🛏 明洞泊</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="day day2">
+      <div class="day-header"><span class="day-badge">DAY 2</span> 5/7(木) メイン日・合井/弘大 → 東大門</div>
+      <table>
+        <thead>
+          <tr><th class="time">時間</th><th>内容</th><th class="memo">メモ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time">10:30</td>
+            <td>明洞ホテル 出発</td>
+            <td class="memo">タクシー or 地下鉄</td>
+          </tr>
+          <tr>
+            <td class="time">11:15〜12:30</td>
+            <td><a class="store" href="https://www.konest.com/contents/gourmet_mise_detail.html?id=15237" target="_blank" rel="noopener">カッシポッサム</a>（合井）</td>
+            <td class="memo">昼営業に合わせる</td>
+          </tr>
+          <tr>
+            <td class="time">12:45〜16:40</td>
+            <td>
+              弘大ショッピング
+              <div class="hongdae-box">
+                <div class="hongdae-title">弘大の候補（順番固定なし）</div>
+                <div class="grid">
+                  <div class="candidate"><a class="store" href="https://www.konest.com/contents/shop_mise_detail.html?id=32450" target="_blank" rel="noopener">thisisneverthat 弘大</a><small>韓国ストリート本命</small></div>
+                  <div class="candidate"><a class="store" href="https://www.instagram.com/neweracapkorea/" target="_blank" rel="noopener">New Era 弘大</a><small>キャップ・小物</small></div>
+                  <div class="candidate"><a class="store" href="https://www.instagram.com/folder_korea/" target="_blank" rel="noopener">FOLDER 弘大</a><small>シューズ比較</small></div>
+                  <div class="candidate important"><a class="store" href="https://www.konest.com/contents/shop_mise_detail.html?id=32364" target="_blank" rel="noopener">WORKS OUT 弘大RYSE</a><small>重要・必ず候補に入れる</small></div>
+                </div>
+                <div style="margin-top:10px;color:#b24d00;font-weight:800">※ 時間まで細かく固定せず、当日の混雑・気分で回る</div>
+              </div>
+            </td>
+            <td class="memo">順番は当日判断・並列で回る</td>
+          </tr>
+          <tr>
+            <td class="time">16:40〜17:30</td>
+            <td>弘大で休憩 / 買い足し / 東大門へ移動</td>
+            <td class="memo">カフェで荷物整理も可</td>
+          </tr>
+          <tr>
+            <td class="time">18:00〜19:15</td>
+            <td>夕食：<a class="store" href="https://www.instagram.com/mungtique_official/" target="_blank" rel="noopener">고백</a> または 東大門焼肉</td>
+            <td class="memo">当日営業確認</td>
+          </tr>
+          <tr>
+            <td class="time">19:30〜20:30</td>
+            <td><a class="store" href="https://www.konest.com/contents/shop_mise_detail.html?id=49210" target="_blank" rel="noopener">ABC-MART GRAND STAGE 東大門DOOTA</a></td>
+            <td class="memo">在庫・価格確認</td>
+          </tr>
+          <tr>
+            <td class="time">20:45〜23:00</td>
+            <td><a class="store" href="https://www.konest.com/contents/esthe_mise_detail.html?id=11148" target="_blank" rel="noopener">SPAREX グッドモーニングシティ</a></td>
+            <td class="memo">アカスリは入店時確認</td>
+          </tr>
+          <tr>
+            <td class="time">23:00〜</td>
+            <td>タクシーで明洞ホテルへ</td>
+            <td class="memo">深夜でも距離近め</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="route">
+        <div class="route-title">移動イメージ</div>
+        <div class="route-flow">
+          <span class="place">🏨 明洞</span>
+          <span class="move taxi">🚕 タクシー or 🚃 電車</span>
+          <span class="place">🍽 合井</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">🛍 弘大（並列候補を自由に回遊）</span>
+          <span class="move taxi">🚕 タクシー</span>
+          <span class="place">🛍 東大門</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">♨ SPAREX / DOOTA</span>
+          <span class="move taxi">🚕 タクシー</span>
+          <span class="place">🏨 明洞</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="day day3">
+      <div class="day-header"><span class="day-badge">DAY 3</span> 5/8(金) 帰国日・明洞で締め</div>
+      <div class="flight-note">16:45 仁川T2発（13:00ごろには空港へ向かう想定）</div>
+      <table>
+        <thead>
+          <tr><th class="time">時間</th><th>内容</th><th class="memo">メモ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time">08:00〜09:00</td>
+            <td><a class="store" href="https://www.konest.com/contents/gourmet_mise_detail.html?id=11069" target="_blank" rel="noopener">味成屋</a>でソルロンタン</td>
+            <td class="memo">帰国日朝に最適</td>
+          </tr>
+          <tr>
+            <td class="time">09:00〜10:15</td>
+            <td>荷造り・チェックアウト準備</td>
+            <td class="memo">ホテルで調整</td>
+          </tr>
+          <tr>
+            <td class="time">10:30〜11:30</td>
+            <td>ロッテ百貨店本店で買い忘れ回収</td>
+            <td class="memo">Mardi / MALBON 追加確認</td>
+          </tr>
+          <tr>
+            <td class="time">11:45〜12:20</td>
+            <td>軽めランチ / カフェ</td>
+            <td class="memo">空港前なので軽め推奨</td>
+          </tr>
+          <tr>
+            <td class="time">12:30〜13:00</td>
+            <td>ホテルで荷物回収 → 空港へ出発</td>
+            <td class="memo">余裕を持って移動</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="route">
+        <div class="route-title">移動イメージ</div>
+        <div class="route-flow">
+          <span class="place">🏨 明洞</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">🍲 味成屋</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">🛍 ロッテ百貨店</span>
+          <span class="move walk">🚶 徒歩</span>
+          <span class="place">☕ 軽めランチ / カフェ</span>
+          <span class="move train">🚃 空港バス / AREX</span>
+          <span class="place">🛫 仁川T2</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="small" style="margin-top:18px;">
+      ※ HTML化用の1枚ページ。必要なら次に「Notion貼り付け向け」「もっとミニマル」「色違い」版にも調整できます。
+    </div>
+  </div>
+</body>
+</html>
